@@ -1,0 +1,34 @@
+# Default global config for slave. Copied to ~/.config/slave/config.toml on
+# first install. Per-project overrides live in <project>/.slave/config.toml
+# and take precedence over these values.
+
+[claude]
+# Path to the claude CLI binary. Auto-detected via `which claude` if unset.
+# bin           = "/Users/you/.local/bin/claude"
+default_model = "claude-sonnet-4-6"
+max_turns     = 25
+
+[opencode]
+# Path to the opencode CLI binary. Auto-detected via `which opencode` if unset.
+# bin           = "/Users/you/.opencode/bin/opencode"
+default_model = "claude-sonnet-4-6"
+max_turns     = 25
+
+[runtime]
+# Default runtime when --runtime is not passed: claude | opencode | sdk
+kind = "claude"
+
+[budget]
+# Dollar amount expressed as a string so TOML keeps full decimal precision.
+default_usd   = "25.00"
+soft_warn_pct = 70
+hard_kill_pct = 100
+
+[project_defaults]
+max_attempts = 3
+sprint_size  = 5
+parallel     = 3
+
+[ui]
+theme = "auto"   # auto | dark | light
+fps   = 30

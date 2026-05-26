@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DiffAudit",
+  "description": "Output of the @guard agent: verdict on whether every file changed in the worktree is covered by the story's files_to_touch globs.",
+  "type": "object",
+  "required": ["in_scope", "out_of_scope_files", "reasoning"],
+  "additionalProperties": false,
+  "properties": {
+    "in_scope": {
+      "type": "boolean",
+      "description": "True iff every changed file matches at least one of the story's files_to_touch globs."
+    },
+    "out_of_scope_files": {
+      "type": "array",
+      "description": "Worktree-relative paths that did not match any glob. MUST be empty when in_scope is true.",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "reasoning": {
+      "type": "string",
+      "description": "One- or two-sentence explanation of the verdict, citing specific globs and paths.",
+      "minLength": 1
+    }
+  }
+}

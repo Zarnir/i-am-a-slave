@@ -1,0 +1,55 @@
+[package]
+name = "slave-cli"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+publish.workspace      = true
+description = "The `slave` binary — clap subcommands plus ratatui TUI dashboard."
+
+[[bin]]
+name = "slave"
+path = "src/main.rs"
+
+# Forward runner feature flags to the slave-runner dependency so users can write
+# `cargo install --path crates/slave-cli --features all-runners` (or any subset)
+# and have the right adapters compiled into the binary.
+[features]
+default         = ["runner-claude"]
+runner-claude   = ["slave-runner/runner-claude"]
+runner-opencode = ["slave-runner/runner-opencode"]
+runner-sdk      = ["slave-runner/runner-sdk"]
+all-runners     = ["slave-runner/all-runners"]
+
+[dependencies]
+slave-core         = { workspace = true }
+slave-persist      = { workspace = true }
+slave-agents       = { workspace = true }
+slave-orchestrator = { workspace = true }
+slave-telemetry    = { workspace = true }
+slave-runner       = { workspace = true }
+slave-vcs          = { workspace = true }
+slave-verify       = { workspace = true }
+
+clap               = { workspace = true }
+inquire            = { workspace = true }
+ratatui            = { workspace = true }
+crossterm          = { workspace = true }
+tokio              = { workspace = true }
+anyhow             = { workspace = true }
+tracing            = { workspace = true }
+tracing-subscriber = { workspace = true }
+serde              = { workspace = true }
+serde_json         = { workspace = true }
+serde_yaml         = { workspace = true }
+toml               = { workspace = true }
+directories        = { workspace = true }
+which              = { workspace = true }
+rust_decimal       = { workspace = true }
+uuid               = { workspace = true }
+jiff               = { workspace = true }
+rusqlite           = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

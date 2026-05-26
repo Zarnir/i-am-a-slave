@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Story",
+  "description": "A unit of deliverable work; mirrors slave_core::model::Story.",
+  "type": "object",
+  "required": ["id", "epic", "title", "acceptance", "files_to_touch"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable story identifier, conventionally `S-001`, `S-002`, …",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "minLength": 1
+    },
+    "epic": {
+      "type": "string",
+      "description": "Owning epic id, e.g. `E-1`.",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "description": "Imperative one-liner.",
+      "minLength": 1
+    },
+    "acceptance": {
+      "type": "array",
+      "description": "Observable acceptance criteria; each item should be testable.",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "files_to_touch": {
+      "type": "array",
+      "description": "Glob patterns naming every file the @make agent may create or modify.",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "depends_on": {
+      "type": "array",
+      "description": "Story ids that must complete before this one starts.",
+      "items": { "type": "string", "minLength": 1 },
+      "default": []
+    }
+  }
+}

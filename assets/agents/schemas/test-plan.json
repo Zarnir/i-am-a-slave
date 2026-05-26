@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TestPlan",
+  "description": "Output of the @test agent: the failing tests it just wrote, the assertions it expects to fail until @make runs, and free-form notes for downstream agents.",
+  "type": "object",
+  "required": ["test_files", "expected_failures", "notes"],
+  "additionalProperties": false,
+  "properties": {
+    "test_files": {
+      "type": "array",
+      "description": "Paths (relative to the worktree root) of every test file created or modified.",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "expected_failures": {
+      "type": "array",
+      "description": "Human-readable assertion identifiers expected to fail until @make implements the feature.",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free-form context for @make: edge cases, fixture choices, ambiguities."
+    }
+  }
+}

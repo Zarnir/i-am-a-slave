@@ -1,0 +1,37 @@
+[package]
+name = "slave-runner"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+publish.workspace      = true
+description = "Multi-adapter LLM runner — sole spawner of `claude`/`opencode` subprocesses or direct Anthropic API. Feature-gated per adapter."
+
+[features]
+default         = ["runner-claude"]
+runner-claude   = []
+runner-opencode = []
+runner-sdk      = ["dep:reqwest"]                       # M14: direct Anthropic Messages API via reqwest
+all-runners     = ["runner-claude", "runner-opencode", "runner-sdk"]
+
+[dependencies]
+slave-core     = { workspace = true }
+slave-protocol = { workspace = true }                   # required by HostRpcRunner (M11)
+tokio          = { workspace = true }
+tokio-stream   = { workspace = true }
+async-trait    = { workspace = true }
+futures        = { workspace = true }
+serde          = { workspace = true }
+serde_json     = { workspace = true }
+thiserror      = { workspace = true }
+rust_decimal   = { workspace = true }
+tracing        = { workspace = true }
+which          = { workspace = true }
+globset        = { workspace = true }                   # used by Glob tool in SDK runner (always-on; cheap)
+uuid           = { workspace = true }                   # request_id generation for HostRpcRunner (M11)
+reqwest        = { workspace = true, optional = true }  # M14: only pulled in under `runner-sdk`
+
+[dev-dependencies]
+tokio    = { workspace = true, features = ["test-util", "macros", "rt-multi-thread"] }
+tempfile = { workspace = true }

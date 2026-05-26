@@ -1,0 +1,34 @@
+[package]
+name = "slave-orchestrator"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+publish.workspace      = true
+description = "Sprint loop, parallel story scheduler, RFC escalation, agent invocation glue."
+
+[dependencies]
+slave-core     = { workspace = true }
+slave-persist  = { workspace = true }
+slave-agents   = { workspace = true }
+slave-runner   = { workspace = true }
+slave-vcs      = { workspace = true }
+slave-verify   = { workspace = true }
+slave-protocol = { workspace = true }
+tokio         = { workspace = true }
+futures       = { workspace = true }
+async-trait   = { workspace = true }
+serde         = { workspace = true }
+serde_json    = { workspace = true }
+thiserror     = { workspace = true }
+anyhow        = { workspace = true }
+tracing       = { workspace = true }
+rust_decimal  = { workspace = true }
+uuid          = { workspace = true }
+jiff          = { workspace = true }
+globset       = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+tokio    = { workspace = true, features = ["test-util", "macros", "rt-multi-thread"] }

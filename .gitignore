@@ -1,0 +1,11 @@
+/target
+/Cargo.lock.bak
+**/*.rs.bk
+
+# slave runtime artifacts (project-local; users may opt to commit progress.json themselves)
+.slave/logs/
+.slave/worktrees/
+.slave/budget.json
+.slave/.lock
+
+.DS_Store
